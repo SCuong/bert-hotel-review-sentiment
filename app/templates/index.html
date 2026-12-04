@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local academic demonstration of BERT hotel-review sentiment classification.">
+  <title>BERT Sentiment Analysis | Hotel Review Classification</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <a id="skip-link" class="skip-link" href="#analyze" data-i18n="skipLink">Skip to analyzer</a>
+  <header id="site-header" class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation" data-i18n-aria="primaryNavigationAria">
+      <a class="brand" href="#top" aria-label="BERT Sentiment Analysis home" data-i18n-aria="brandAria">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span><strong>BERT</strong><small data-i18n="brandSubtitle">Sentiment Analysis</small></span>
+      </a>
+      <div class="nav-links" aria-label="Page sections" data-i18n-aria="pageSectionsAria">
+        <a href="#analyze" data-i18n="navAnalyze">Analyze</a>
+        <a href="#model" data-i18n="navModel">Model</a>
+        <a href="#results" data-i18n="navResults">Results</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+      </div>
+      <div id="language-switcher" class="language-switcher" aria-label="Language selector" data-i18n-aria="languageSelectorAria">
+        <button type="button" class="language-button" data-language="vi" aria-label="Chuyển sang Tiếng Việt" data-i18n-aria="switchToVietnamese" title="VI"><span class="flag flag-vi" aria-hidden="true"></span><span class="sr-only">Tiếng Việt</span></button>
+        <button type="button" class="language-button" data-language="en" aria-label="Switch to English" data-i18n-aria="switchToEnglish" title="EN"><span class="flag flag-us" aria-hidden="true"></span><span class="sr-only">English</span></button>
+      </div>
+      <a class="nav-cta" href="#analyze" aria-label="Try the demo" data-i18n-aria="navCta"><span data-i18n="navCta">Try the demo</span> <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span data-i18n="heroEyebrow">University AI course project</span></p>
+        <h1 id="hero-title" data-i18n-html="heroTitle">Understand hotel reviews <em>with BERT.</em></h1>
+        <p class="hero-text" data-i18n="heroText">A polished demonstration layer around a fine-tuned BERT classifier for English hotel-review sentiment. Enter a review to receive the model’s overall positive or negative prediction.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#analyze"><span data-i18n="heroPrimary">Analyze a review</span> <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="#results" data-i18n="heroSecondary">View frozen results</a>
+        </div>
+        <p class="hero-note"><span data-i18n="fineTuned">Fine-tuned</span> <code>bert-base-uncased</code> · <span data-i18n="binarySentimentClassification">Binary sentiment classification</span></p>
+      </div>
+      <div class="hero-visual" aria-label="Abstract language-model illustration" data-i18n-aria="heroVisualAria">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="model-card">
+          <div class="model-card-top"><span class="mini-label" data-i18n="pipelineLabel">BERT PIPELINE</span><span class="pulse" aria-hidden="true"></span></div>
+          <div class="token-row"><span>[CLS]</span><span>clean</span><span>room</span><span>friendly</span><span>[SEP]</span></div>
+          <div class="neural-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="model-output"><span data-i18n="predictionLabel">Prediction</span><strong data-i18n="readyForInput">Ready for input</strong><b data-i18n="liveOutput">live output</b></div>
+        </div>
+        <div class="floating-chip chip-one">NLP</div><div class="floating-chip chip-two">128 tokens</div>
+      </div>
+    </section>
+
+    <section id="analyze" class="analyzer-section" aria-labelledby="analyzer-title">
+      <div class="shell">
+        <div class="section-heading centered"><p class="eyebrow" data-i18n="analyzerEyebrow">Interactive demonstration</p><h2 id="analyzer-title" data-i18n="analyzerTitle">Analyze a hotel review</h2><p data-i18n="analyzerText">Use a manually written example or enter your own English review. The model is loaded once and reused for inference.</p><p class="language-notice" data-i18n="englishOnlyNotice">The model is currently trained to classify hotel reviews written in English.</p></div>
+        <div class="analyzer-card">
+          <div class="analyzer-form">
+            <div class="field-header"><label for="review-text" data-i18n="reviewLabel">Hotel review</label><output id="character-count" for="review-text">0 characters</output></div>
+            <textarea id="review-text" name="review" rows="8" maxlength="5000" placeholder="Enter a hotel review here..." aria-describedby="input-help" data-i18n-placeholder="reviewPlaceholder"></textarea>
+            <p id="input-help" class="input-help" data-i18n="inputHelp">The classifier returns one overall sentiment label. The local demo accepts up to 5,000 characters; the canonical tokenizer handles normal truncation behavior.</p>
+            <div class="examples" aria-label="Example reviews" data-i18n-aria="exampleReviewsAria"><span data-i18n="examplePrompt">Try an example:</span>
+              <button type="button" class="example-chip" data-example="positive" data-i18n="positive">Positive</button>
+              <button type="button" class="example-chip" data-example="negative" data-i18n="negative">Negative</button>
+              <button type="button" class="example-chip" data-example="mixed" data-i18n="mixed">Mixed</button>
+            </div>
+            <div class="form-actions"><button id="analyze-button" class="button button-primary" type="button"><span class="button-label" data-i18n="analyzeButton">Analyze sentiment</span><span class="button-spinner" aria-hidden="true"></span></button><button id="clear-button" class="button button-quiet" type="button" data-i18n="clearButton">Clear</button></div>
+            <p id="form-message" class="form-message" aria-live="polite"></p>
+          </div>
+          <aside id="result-panel" class="result-panel is-empty" aria-live="polite" aria-label="Prediction result" data-i18n-aria="resultAria">
+            <div class="result-placeholder"><span class="result-symbol" aria-hidden="true">✦</span><h3 data-i18n="resultPlaceholderTitle">Your result will appear here</h3><p data-i18n="resultPlaceholderText">Submit a review to display the BERT prediction and model probabilities.</p></div>
+            <div class="result-content" hidden>
+              <p class="mini-label" data-i18n="bertPrediction">BERT prediction</p><div class="sentiment-heading"><span id="sentiment-icon" class="sentiment-icon" aria-hidden="true">✓</span><span id="sentiment-label">Positive</span></div>
+              <div class="confidence-block"><span data-i18n="confidence">Confidence</span><strong id="confidence-value">0.0%</strong></div>
+              <div class="probability-list"><div><div class="probability-label"><span data-i18n="positive">Positive</span><strong id="positive-probability">0.0%</strong></div><div class="bar-track"><i id="positive-bar"></i></div></div><div><div class="probability-label"><span data-i18n="negative">Negative</span><strong id="negative-probability">0.0%</strong></div><div class="bar-track"><i id="negative-bar"></i></div></div></div>
+              <p class="result-explanation" data-i18n="resultExplanation">The BERT classifier predicts the overall sentiment expressed in the review. Mixed or ambiguous reviews can be more difficult because they may contain competing opinions.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section shell" aria-labelledby="results-title">
+      <div class="section-heading"><p class="eyebrow" data-i18n="resultsEyebrow">Frozen test-set results</p><h2 id="results-title" data-i18n="resultsTitle">Historical benchmark</h2><p data-i18n="resultsText">A later audit found review overlap after normalization. These scores describe the original study and do not validate the current pipeline.</p></div>
+      <div class="metric-grid">
+        <article class="metric-card"><p class="mini-label" data-i18n="baseline">Baseline</p><h3>TF-IDF + Logistic Regression</h3><dl><div><dt>Accuracy</dt><dd>81.94%</dd></div><div><dt>Macro F1</dt><dd>0.8192</dd></div></dl></article>
+        <article class="metric-card featured"><span class="featured-tag" data-i18n="fineTunedModel">Fine-tuned model</span><p class="mini-label">BERT</p><h3><span data-i18n="fineTuned">Fine-tuned</span> <code>bert-base-uncased</code></h3><dl><div><dt>Accuracy</dt><dd>84.83%</dd></div><div><dt>Macro F1</dt><dd>0.8483</dd></div></dl></article>
+        <article class="metric-card improvement"><p class="mini-label" data-i18n="improvement">Improvement</p><h3 data-i18n="bertVsBaseline">BERT vs. baseline</h3><dl><div><dt>Accuracy</dt><dd>+2.89 <small data-i18n="percentagePoints">percentage points</small></dd></div><div><dt>Macro F1</dt><dd>+0.0291</dd></div></dl></article>
+      </div>
+    </section>
+
+    <section id="model" class="model-section" aria-labelledby="model-title"><div class="shell model-grid"><div><p class="eyebrow light" data-i18n="howItWorks">How it works</p><h2 id="model-title" data-i18n="modelTitle">A compact language pipeline.</h2><p data-i18n="modelText">BERT is a Transformer-based language model. In this project, it was fine-tuned for hotel-review sentiment classification and compared with a TF-IDF + Logistic Regression baseline.</p></div><ol class="pipeline"><li><span>01</span><strong data-i18n="hotelReview">Hotel review</strong></li><li><span>02</span><strong data-i18n="tokenizer">Tokenizer</strong></li><li><span>03</span><strong data-i18n="fineTunedBert">Fine-tuned BERT</strong></li><li><span>04</span><strong data-i18n="sentimentPrediction">Sentiment prediction</strong></li></ol></div></section>
+
+    <section class="section shell information-grid" aria-label="Model context and limitations" data-i18n-aria="modelContextAria"><article class="info-card token-card"><p class="eyebrow" data-i18n="inputContext">Input context</p><h2 data-i18n="tokenSnapshot">Token-length snapshot</h2><p class="scope-note" data-i18n="tokenScope">Calculated on Train + Validation sets to preserve the held-out Test Set.</p><dl class="token-stats"><div><dt>p95</dt><dd>121 tokens</dd></div><div><dt>p99</dt><dd>168 tokens</dd></div><div><dt data-i18n="maxLength128">At MAX_LENGTH=128</dt><dd>96.07% <span data-i18n="coverage">coverage</span></dd></div><div><dt data-i18n="above128">Above 128 tokens</dt><dd>3.93%</dd></div><div><dt data-i18n="above256">Above 256 tokens</dt><dd>0.09%</dd></div></dl></article><article class="info-card limitations-card"><p class="eyebrow" data-i18n="limitationsEyebrow">Evidence-based limitations</p><h2 data-i18n="limitationsTitle">Where the model can struggle</h2><ul><li><b>15/20</b> <span data-i18n="limitationMixed">audited errors involved mixed sentiment.</span></li><li><b>8/20</b> <span data-i18n="limitationNoise">involved possible label ambiguity or noise.</span></li><li><b>8/20</b> <span data-i18n="limitationNegation">involved negation or concession.</span></li><li><b>6/20</b> <span data-i18n="limitationMarkers">involved template markers.</span></li></ul><p data-i18n-html="truncationNote">In the 20 audited errors, none exceeded <code>MAX_LENGTH=128</code>.</p></article></section>
+
+    <section id="about" class="about-section"><div class="shell about-card"><p class="eyebrow light" data-i18n="academicContext">Academic context</p><h2 data-i18n="aboutTitle">Designed for a university AI course presentation.</h2><p data-i18n="aboutText">This application is a demonstration layer around the trained model developed for a hotel-review sentiment classification project. It is not intended as a production sentiment-analysis service.</p></div></section>
+  </main>
+  <footer class="footer shell"><span data-i18n="footerText">© Academic demonstration · BERT hotel-review sentiment classification</span><a href="#top" data-i18n="backToTop">Back to top ↑</a></footer>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
